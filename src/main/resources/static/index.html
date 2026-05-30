@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Staj Takip Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>💼 STS</h2>
+    <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#stajyerler">Stajyerler</a></li>
+        <li><a href="#stajekle">Staj Ekle</a></li>
+        <li><a href="#firmalar">Firmalar</a></li>
+    </ul>
+</div>
+
+<div class="content">
+
+    <div class="topbar">
+        <div>
+            <h1>Staj Takip Sistemi</h1>
+            <p>Spring Boot destekli staj yönetim paneli</p>
+        </div>
+
+        <div class="profile">
+            <strong>Gülnihal Taşkanat</strong>
+            <span>Staj Koordinatörü</span>
+        </div>
+    </div>
+
+    <div class="stats" id="dashboard">
+        <div class="stat-card">
+            <h3 id="totalStudents">0</h3>
+            <p>Toplam Stajyer</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="activeCompany">-</h3>
+            <p>En Çok Stajyer Alan Firma</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="clock">--:--</h3>
+            <p>Güncel Saat</p>
+        </div>
+    </div>
+
+    <div class="card" id="stajekle">
+        <h3 id="formTitle">Yeni Staj Kaydı Ekle</h3>
+
+        <input id="name" placeholder="Stajyer Adı">
+        <input id="email" placeholder="Firma">
+        <input id="department" placeholder="Pozisyon">
+
+        <button onclick="saveStudent()" id="saveBtn">Kaydet</button>
+        <button onclick="clearForm()" class="cancel-btn">Temizle</button>
+    </div>
+
+    <div class="card" id="stajyerler">
+        <h3>Stajyer Listesi</h3>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Stajyer</th>
+                <th>Firma</th>
+                <th>Pozisyon</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+    <div class="card" id="firmalar">
+        <h3>Firma Rehberi</h3>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Firma</th>
+                <th>Alan</th>
+                <th>Kontenjan</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <td>BB Bilişim</td>
+                <td>Proje ve İş Geliştirme</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>Turkcell</td>
+                <td>Yazılım Geliştirme</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>ASELSAN</td>
+                <td>Siber Güvenlik</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>HAVELSAN</td>
+                <td>Backend Geliştirme</td>
+                <td>6</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        © 2026 Gülnihal Taşkanat | Yönetim Bilişim Sistemleri
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

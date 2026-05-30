@@ -1,18 +1,16 @@
 package org.example.internshiptracking.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class StudentDTO {
 
-    @NotBlank(message = "Öğrenci adı boş olamaz")
+    @NotBlank(message = "Stajyer adı boş olamaz")
     private String name;
 
-    @Email(message = "Geçerli bir email giriniz")
-    @NotBlank(message = "Email boş olamaz")
+    @NotBlank(message = "Firma adı boş olamaz")
     private String email;
 
-    @NotBlank(message = "Bölüm boş olamaz")
+    @NotBlank(message = "Pozisyon boş olamaz")
     private String department;
 
     public StudentDTO() {

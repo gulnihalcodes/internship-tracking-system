@@ -1,10 +1,8 @@
-# Internship Tracking System
-
-## Proje Hakkında
+# Staj Takip Sistemi
 
 Bu proje, Spring Boot kullanılarak geliştirilmiş bir staj takip sistemi uygulamasıdır.
 
-Proje kapsamında öğrencilerin kayıt edilmesi, güncellenmesi, silinmesi ve listelenmesi işlemleri gerçekleştirilmektedir.
+Proje kapsamında stajyer kayıtlarının eklenmesi, listelenmesi, güncellenmesi ve silinmesi işlemleri yapılabilmektedir. Ayrıca dashboard, canlı saat ve firma rehberi gibi arayüz özellikleri de bulunmaktadır.
 
 ## Kullanılan Teknolojiler
 
@@ -14,104 +12,69 @@ Proje kapsamında öğrencilerin kayıt edilmesi, güncellenmesi, silinmesi ve l
 - Spring Security
 - H2 Database
 - Maven
+- HTML
+- CSS
+- JavaScript
 - Postman
+- GitHub
 
 ## Proje Yapısı
 
 ### Entity
-Veritabanı tablolarını temsil eden sınıflar.
-
-### Repository
-CRUD işlemlerinin gerçekleştirildiği katman.
-
-### Service
-İş mantığının bulunduğu katman.
-
-### Controller
-HTTP isteklerinin karşılandığı katman.
+Veritabanındaki tabloları temsil eden sınıflar bu katmanda yer almaktadır.
 
 ### DTO
-Veri transfer nesneleri.
+Kullanıcıdan alınan verilerin taşınması için kullanılmıştır.
+
+### Repository
+Veritabanı işlemleri ve derived query methodlar bu katmanda tanımlanmıştır.
+
+### Service
+İş mantığı ve servis kuralları bu katmanda yazılmıştır.
+
+### Controller
+HTTP isteklerinin karşılandığı ve API uç noktalarının tanımlandığı katmandır.
 
 ### Exception
-Hata yönetimi işlemleri.
+Hata yönetimi için özel hata sınıfları ve global hata yakalama yapısı kullanılmıştır.
 
-### Security
-Role Based Access Control (RBAC) yapısı.
+### Config
+Spring Security ayarları ve rol bazlı erişim kontrolü bu katmanda yapılmıştır.
 
-## Güvenlik
+## Özellikler
 
-Spring Security kullanılmıştır.
-
-### USER
-- GET işlemleri yapabilir.
-
-### ADMIN
-- GET
-- POST
-- PUT
-- DELETE işlemleri yapabilir.
-
-Örnek kullanıcılar:
-
-Username: user
-Password: 1234
-
-Username: admin
-Password: 1234
-
-## Derived Query Methods
-
-Projede aşağıdaki sorgular bulunmaktadır:
-
-- Öğrenciyi adına göre bulma
-- Öğrenciyi e-posta adresine göre bulma
-- Bölüme göre öğrencileri listeleme
-
-## Veritabanı
-
-H2 In-Memory Database kullanılmıştır.
-
-H2 Console:
-
-http://localhost:8080/h2-console
-
-JDBC URL:
-
-jdbc:h2:mem:testdb
+- Stajyer ekleme
+- Stajyer listeleme
+- Stajyer güncelleme
+- Stajyer silme
+- Firma rehberi görüntüleme
+- Dashboard ekranı
+- Canlı saat gösterimi
+- H2 veritabanı kullanımı
+- DTO ve Validation kullanımı
+- Exception handling
+- Spring Security ile RBAC kullanımı
+- Derived query method kullanımı
 
 ## API Endpointleri
 
-### Öğrenci Ekle
-
-POST /students
-
-### Tüm Öğrencileri Listele
+### Tüm Stajyerleri Listeleme
 
 GET /students
 
-### ID ile Öğrenci Getir
+### ID ile Stajyer Getirme
 
 GET /students/{id}
 
-### Öğrenci Güncelle
+### Stajyer Ekleme
 
-PUT /students/{id}
+POST /students
 
-### Öğrenci Sil
+Örnek JSON:
 
-DELETE /students/{id}
-
-## Projeyi Çalıştırma
-
-1. Projeyi indir.
-2. IntelliJ IDEA ile aç.
-3. Maven bağımlılıklarını yükle.
-4. Uygulamayı çalıştır.
-5. Postman ile test et.
-
-## Geliştirici
-
-Gülnihal Taşkanat
-
-Yönetim Bilişim Sistemleri
+```json
+{
+  "name": "Gülnihal Taşkanat",
+  "email": "BB Bilişim",
+  "department": "Proje ve İş Geliştirme"
+}
